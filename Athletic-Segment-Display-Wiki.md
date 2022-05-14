@@ -74,6 +74,9 @@ However, as the 8 servo motors represent 4 limbs - 2 for each limb - the binary 
 In random mode, 1 & 2, 3 & 4, 5 & 6, 7 & 8 cannot be on at the same time:
 ![ran](https://user-images.githubusercontent.com/64882818/168406113-3c3f10e1-9af4-49ed-9b8f-fa555570ed60.png)
 
+![image](https://user-images.githubusercontent.com/64882818/168408535-6cf76092-7821-4f6d-a151-af43b191e89f.png)
+
+The code that make sure a limb is not represented by 2 servos at the same time
 ## Mode Selection
 The mode selection is done by reading the analog input of a potentiometer, with 1/3 of the value range dedicated for each mode. The reading is checked and displayed on the LCD after every instance of the loop or every 2 shifts of the servo motors.
 
@@ -83,6 +86,10 @@ In order for the input to feel responsive, the speed value is polled and display
 
 ## Special delay function
 The abovementioned speed adjustment is done within the delay period through the use of a special delay function, adapted from my [potentiometer calibration library](https://github.com/lam-n-ha/potentiometer_calibration_lib), where the delay value is split into smaller delays of 10 milliseconds, between which code polling the analog value and updating the LCD is executed. While this eliminates the downtime during delay in which no code is run, it adds to the total delay value and a delay function that is not as accurate as the traditional delay() function.
+
+![image](https://user-images.githubusercontent.com/64882818/168408478-15e20fd8-a5e4-41cb-8860-8e974807f3de.png)
+
+The custom delay function takes an integer as argument for delay value in milliseconds
 
 # **Similar Project**
 This project is heavily inspired by [this](https://www.the-diy-life.com/mechanical-7-segment-display-driven-by-an-arduino-mega/) project by Michael Klements of a mechanical seven-segment display. I differentiated my project by using the same principle to design a segment display, added user-controllable modes and speed, as well as a random mode.
@@ -95,3 +102,8 @@ The same principle of updating the delay value inside the delay block can be app
 The project can also be expanded by adding more servo motors. Currently, the 4 limbs are represented by 8 bits - 8 servo motors, meaning each limb can only have 1 of 2 positions. If more servo motors were added, each limb will have more flexibility, in addition to other parts of the body such as the neck or waist, leading to the display being able to form more complex human shapes. This will unlock the potential for the Athletic Segment Display to illustrate more complex activities such as running, swimming, yoga, etc...
 
 **[This is a Youtube link to a video of the Athletic Segment Display in action](https://youtu.be/a-q0oREXMFM)**
+
+# **References**
+1. https://www.the-diy-life.com/mechanical-7-segment-display-driven-by-an-arduino-mega/
+2. https://www.electronics-tutorials.ws/counter/7-segment-display.html
+3. https://www.researchgate.net/figure/Sample-of-Jumping-Jacks-Exercise-4_fig1_341734848
